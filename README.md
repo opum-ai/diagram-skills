@@ -89,6 +89,30 @@ still fails broken diagrams.
 
 ## Install
 
+### Codex user skills (Windows)
+
+The six skills are also compatible with Codex. Their shared engine resolves
+relative to the installed skills, and Quest/lore integrations are optional.
+Review `skills/diagram-review/references/runtime.md` for runtime and shell details.
+
+From this checkout, install the pinned parser and copy the complete skill set:
+
+```powershell
+npm.cmd ci --prefix skills/diagram-review/scripts --ignore-scripts --no-audit --no-fund
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/install-codex-skills.ps1
+```
+
+The installer targets `$CODEX_HOME/skills`, defaulting to
+`~/.codex/skills`, and refuses to overwrite existing skills. It copies the
+parser dependencies when installed in the checkout. These are independent
+copies: later checkout edits do not automatically update the user installation.
+The skills are available on the next Codex turn and in future sessions across
+repositories. Invoke `$diagram-architecture`, `$diagram-process`,
+`$diagram-decision`, `$diagram-plan`, `$diagram-data` or `$diagram-review`,
+or let Codex select them from the request. Claude pane/hooks are not installed.
+
+### Claude Code plugin
+
 diagram-skills is listed in the
 [opum-marketplace](https://github.com/opum-ai/opum-marketplace), which pins a
 release tag:

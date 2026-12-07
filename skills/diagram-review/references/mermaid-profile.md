@@ -3,7 +3,7 @@
 The subset of Mermaid every diagram-skills diagram is written in, and why.
 It is pinned to the Mermaid version GitHub renders (11.17.2 on 2026-10-05),
 because a diagram that parses on npm's latest but not on GitHub is broken
-for most readers ([ADR-0001](../../../docs/adr/0001-use-mermaid-in-markdown-as-the-diagram-notation.md)).
+for most readers (upstream ADR-0001).
 
 ## Contents
 

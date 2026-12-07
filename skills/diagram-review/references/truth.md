@@ -16,7 +16,7 @@ every node, and check that the prose and the picture agree.
 | Plan | Quest tasks and milestones | `python3 <engine>/quest_graph.py deps ...` generates the diagram |
 | Data | DDL, migrations or model files | `python3 <engine>/schema_er.py db/migrations` generates the diagram |
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+`<engine>` is the absolute `scripts/` path of the installed `diagram-review` skill.
 
 If a source cannot be read (no repository access, no Quest workspace), say
 so in the explanation and draw only what the user told you. Do not fill

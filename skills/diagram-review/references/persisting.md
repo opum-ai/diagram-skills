@@ -4,14 +4,16 @@ A diagram that explains the system belongs in the repository's lore docs,
 next to the prose that explains it, so it is reviewed and kept current like
 code. A diagram that answers a passing question can stay in the reply.
 
-Persist it when the user asks, or when the diagram documents something that
-will still be true next week: an architecture view, a lifecycle, a decision
-or a data model. A plan diagram goes stale as tasks move; regenerate it
+Persist when requested or clearly within the authorized documentation task.
+Use the repository's existing documentation conventions. Lore and Quest are
+optional integrations; when absent, edit ordinary Markdown and skip their
+commands. A diagram request alone does not authorize tracker writes or
+publishing to an external service. A plan diagram goes stale as tasks move; regenerate it
 rather than committing a snapshot, unless the user wants the snapshot.
 
 ## Where it goes
 
-Find an existing home before creating one:
+When a lore bundle and CLI are present, find an existing home before creating one:
 
 ```bash
 lore query "<subject words>" --limit 5

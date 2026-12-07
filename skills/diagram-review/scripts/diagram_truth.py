@@ -32,6 +32,7 @@ import argparse
 import json
 import re
 import subprocess
+import shutil
 import sys
 from dataclasses import asdict, dataclass
 from functools import lru_cache
@@ -101,7 +102,7 @@ SNAPSHOT: dict[str, dict] = {}
 
 def load_snapshot(paths: list[str]) -> None:
     for path in paths:
-        doc = json.loads(Path(path).read_text())
+        doc = json.loads(Path(path).read_text(encoding="utf-8-sig"))
         for rec in doc["data"] if isinstance(doc, dict) else doc:
             SNAPSHOT[rec["id"]] = rec
 
@@ -111,7 +112,7 @@ def _quest(root: str, kind: str, ident: str) -> dict | None:
     if SNAPSHOT:
         return SNAPSHOT.get(ident)
     try:
-        r = subprocess.run(["quest", kind, "view", ident, "--json"], cwd=root, capture_output=True, text=True, timeout=60)
+        r = subprocess.run([shutil.which("quest") or "quest", kind, "view", ident, "--json"], cwd=root, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return None
     if r.returncode != 0:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagram Decision"
+  short_description: "Diagram decisions, options and trade-offs"
+  default_prompt: "Use $diagram-decision to help with this diagram task."

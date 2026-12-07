@@ -5,7 +5,7 @@ session, and loops back to the draft on any error. GenAIScript's repair loop
 and the VisPlotBench results show why: feeding the exact parser error back
 lifts valid Mermaid from about 69% to about 94%.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+`<engine>` is the absolute `scripts/` path of the installed `diagram-review` skill.
 
 ## One-time setup
 

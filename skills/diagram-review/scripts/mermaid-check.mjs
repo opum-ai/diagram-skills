@@ -50,7 +50,7 @@ function walk(p) {
 function mermaidFences(text) {
   const out = [];
   let open = null;
-  text.split('\n').forEach((line, i) => {
+  text.split(/\r?\n/).forEach((line, i) => {
     const m = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
     if (open) {
       if (m && m[1][0] === open.ch && m[1].length >= open.len && m[2].trim() === '') {

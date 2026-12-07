@@ -1,6 +1,6 @@
 ---
 name: diagram-process
-description: Explain and diagram how something happens - a workflow, request path, pipeline, approval process, incident runbook or object lifecycle - as a Mermaid flowchart (with swimlanes for who does what), sequence diagram (who calls whom, in what order, including the error path) or state diagram (the states something moves through). Every step is traced to the code, runbook or spec that defines it, and the diagram ships with a plain-English walkthrough at the reader's level. Use this skill whenever someone asks how a process, flow, request, job, deploy, checkout, login, retry or approval works, what happens when X, what order things run in, what states an order or ticket goes through, or wants a flowchart, sequence diagram, swimlane or state machine - even if they only say "walk me through it". For the static structure of a system use diagram-architecture; for decisions use diagram-decision; for data models use diagram-data.
+description: Explain and diagram workflows, request paths, pipelines, approval processes and object lifecycles from code, runbooks or specifications. Use Mermaid flowcharts, swimlanes, sequence diagrams or state diagrams with evidenced steps and failure paths plus a plain-English walkthrough. For static system structure use diagram-architecture.
 ---
 
 # diagram-process
@@ -11,8 +11,11 @@ paragraph. They are also where models drop the steps that matter. Error
 paths and activations are the weakest dimension in MermaidSeqBench, so this
 skill makes you look for them.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is the absolute path obtained by resolving
+`../diagram-review/scripts` relative to this installed skill directory.
+Shared rules live in `../diagram-review/references/`. Read
+[the runtime guide](../diagram-review/references/runtime.md) before running
+commands; never resolve these paths relative to the working repository.
 
 ## Workflow
 
@@ -88,7 +91,7 @@ A lifecycle or workflow that will stay true belongs in its Spec or Runbook
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `../diagram-review/references/`:
 
 - `mermaid-profile.md`: templates for flowchart, sequence and state; parse traps.
 - `levels.md`: caps and explanation patterns per reader.

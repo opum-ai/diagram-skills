@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagram Review"
+  short_description: "Validate Mermaid syntax, clarity and evidence"
+  default_prompt: "Use $diagram-review to help with this diagram task."

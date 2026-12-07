@@ -24,6 +24,7 @@ import argparse
 import json
 import re
 import subprocess
+import shutil
 import sys
 from pathlib import Path
 
@@ -52,7 +53,7 @@ LEGEND = {
 
 def run_quest(args: list[str]) -> list[dict]:
     try:
-        r = subprocess.run(["quest", *args, "--json"], capture_output=True, text=True, timeout=120)
+        r = subprocess.run([shutil.which("quest") or "quest", *args, "--json"], capture_output=True, text=True, timeout=120)
     except OSError as e:
         raise SystemExit(f"quest not runnable: {e}")
     if r.returncode != 0:
@@ -63,7 +64,7 @@ def run_quest(args: list[str]) -> list[dict]:
 
 def load(path: str | None, quest_args: list[str]) -> list[dict]:
     if path:
-        doc = json.loads(Path(path).read_text())
+        doc = json.loads(Path(path).read_text(encoding="utf-8-sig"))
         return doc["data"] if isinstance(doc, dict) else doc
     return run_quest(quest_args)
 
