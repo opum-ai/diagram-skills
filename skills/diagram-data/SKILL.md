@@ -15,6 +15,8 @@ skill list (such as `r1/...`) must first be turned into the absolute one.
 `quest` and `lore`). Before the first one, look at the project: with `.opum/tasks` or `.opum/context`, use
 them; with only `.quest` or `.lore`, use `quest` or `lore`; in any other case, or if a command is missing,
 follow `<skill-dir>/../diagram-review/references/commands.md`.
+If a write exits 6 and names `migrate`, nothing was saved: say so. Moving or starting a project (`migrate`,
+`init`) is the person's decision: ask first.
 
 Answers "what is the shape of the data?" Cardinality is where hand-drawn ER
 diagrams lie: one-to-many drawn as one-to-one, an optional key drawn as
