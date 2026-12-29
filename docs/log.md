@@ -31,3 +31,7 @@
 
 - 2026-10-05T15:19:10-05:00 ae16759655f4a1f6fd05cb12ab8e20d527a5e83d DSKI-5: gate proof, step 1 - a deliberately broken diagram (CI must fail)
 - 2026-10-06T11:51:11-05:00 d5dcf6e92ec2a2f9a145f87de7f812326cbbf1bf DSKI-5: gate proof, step 2 - quote the label (CI must pass)
+
+## release
+
+- 2026-12-29 v0.1.1 diagram-skills 0.1.1 names every helper script by its skill folder, so Claude Code and Codex both find it (DSKI-19); the parse check says how to install its packages and exits 2 (DSKI-20). Not yet tested in Codex with a model. Also since v0.1.0: the diagram pane mod (DSKI-18).
