@@ -65,7 +65,7 @@ function stubProcess (on: On, options: StubOptions = {}): Run[] {
 type Link = { exists: boolean; isLink: boolean }
 
 /** Answer `fs.read` (a map of path to text), `fs.exists` and `fs.stat` (the cache dir may be a symlink), and record `fs.write`. */
-function stubFs (on: On, files: Record<string, string>, cacheDir: Link = { exists: false, isLink: false }, where: 'dir' | 'base' = 'dir'): { writes: { path: string; text: string }[] } {
+function stubFs (on: On, files: Record<string, string>, cacheDir: Link = { exists: false, isLink: false }, where: 'dir' | 'base' = 'dir', writeError?: string): { writes: { path: string; text: string }[] } {
   const writes: { path: string; text: string }[] = []
   on('fs.read', ($, e) => {
     const key = Object.keys(files).find(name => e.path === name || e.path.endsWith(`/${name}`))
@@ -76,7 +76,11 @@ function stubFs (on: On, files: Record<string, string>, cacheDir: Link = { exist
   const isTheLink = (path: string): boolean => path.endsWith(where === 'dir' ? '/.cache/diagram-pane' : '/.cache')
   on('fs.exists', ($, e) => ({ value: cacheDir.exists && isTheLink(e.path) }))
   on('fs.stat', ($, e) => ({ value: { kind: 'dir' as const, size: 0, mtimeMs: 0, isLink: cacheDir.isLink && isTheLink(e.path) } }))
-  on('fs.write', ($, e) => { writes.push({ path: e.path, text: e.text }); return { value: undefined } })
+  on('fs.write', ($, e) => {
+    if (writeError !== undefined) return { deny: writeError }
+    writes.push({ path: e.path, text: e.text })
+    return { value: undefined }
+  })
   return { writes }
 }
 
@@ -410,6 +414,18 @@ describe('review fixes (DEC-221 a1): helper env, open, cache dir', () => {
     expect(writes.length).toBe(1)
     expect(runs.some(run => run.argv[0] === 'open')).toBe(false)
     expect(await ui.find({ type: 'Text', text: new RegExp(`Open this file in a browser: ${(writes[0]?.path ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) })).toBeDefined()
+    await ui.unmount()
+  })
+
+  test('a page that cannot be written says so in the pane and runs no open', async ($, on) => {
+    resetCaches()
+    const runs = stubProcess(on, { render: () => ({ ok: false, reason: 'unsupported-type', kind: 'gantt' }) })
+    stubFs(on, { 'g.mmd': 'gantt\n  title Plan' }, undefined, 'dir', 'EACCES: read-only folder')
+    await runDiagram($, 'g.mmd')
+    const ui = await $.ui.mount(paneTarget('terminal'))
+    await ui.press({ key: await buttonKey(ui, /Open diagram/) })
+    expect(runs.some(run => run.argv[0] === 'open')).toBe(false)
+    expect(await ui.find({ type: 'Text', text: /Could not open the diagram: .*EACCES/ })).toBeDefined()
     await ui.unmount()
   })
 

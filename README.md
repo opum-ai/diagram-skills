@@ -98,9 +98,9 @@ release tag:
 /plugin install diagram-skills@opum
 ```
 
-The marketplace pin is the v0.1.0 release, which has the skills but not the
-[diagram pane](#the-diagram-pane). To get the pane before the pin moves, load
-the plugin from a checkout:
+Releases after v0.1.0 include the [diagram pane](#the-diagram-pane); if your
+installed copy has no pane, run `/plugin update diagram-skills@opum`. To work
+from a checkout instead, or to try unreleased changes:
 
 ```bash
 git clone https://github.com/opum-ai/diagram-skills
