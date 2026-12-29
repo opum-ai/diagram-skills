@@ -5,14 +5,19 @@ description: Explain and diagram a technical decision - the question, the option
 
 # diagram-decision
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder.
+
 Answers "what did we decide, against which options, and why?" A decision
 diagram earns its place when a reader must see the alternatives side by side
 and see which branch was taken. The record is the authority. The diagram
 draws the ADR's options and its Decision exactly, and the checks fail if it
 marks a different path as chosen.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is `<skill-dir>/../diagram-review/scripts`; shared rules
+live in `<skill-dir>/../diagram-review/references/`.
 
 ## Workflow
 
@@ -98,7 +103,7 @@ A decision diagram belongs inside its ADR, under Context or Decision
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `<skill-dir>/../diagram-review/references/`:
 
 - `accessibility.md`: the `chosen` and `rejected` classes; legends.
 - `levels.md`: caps and explanation patterns per reader.
