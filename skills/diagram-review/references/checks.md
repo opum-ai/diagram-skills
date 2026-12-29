@@ -1,7 +1,8 @@
 # The check loop
 
 `<skill-dir>` here is this skill's own folder, the one above the `references` folder that
-holds this file. Write that full path in its place and keep the quotes.
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
 
 Every diagram skill runs these three checks before a diagram leaves the
 session, and loops back to the draft on any error. GenAIScript's repair loop

@@ -20,3 +20,5 @@ def test_no_client_variable_in_skill_texts():
     assert skills and len(texts) > len(skills), "read too little to clear anything"
     assert [str(p) for p in texts if VARIABLE.search(p.read_text())] == []
     assert [str(p) for p in skills if p.read_text().count("**This skill's folder.**") != 1] == []
+    # A list gives `r1/<skill>/SKILL.md`; that is not a path a shell can use.
+    assert [str(p) for p in skills if "turned into the absolute one" not in " ".join(p.read_text().split())] == []

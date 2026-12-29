@@ -73,7 +73,7 @@ intermediate.
 ## The engine
 
 It lives in `skills/diagram-review/scripts/`. The other skills reach it
-through `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+through their sibling folder `../diagram-review/scripts`.
 
 | Script | Does |
 |---|---|

@@ -1,7 +1,8 @@
 # Drawing true diagrams
 
 `<skill-dir>` here is this skill's own folder, the one above the `references` folder that
-holds this file. Write that full path in its place and keep the quotes.
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
 
 Models get the boxes roughly right and the arrows mostly wrong, and they
 draw the architecture they expect instead of the one in front of them. In
