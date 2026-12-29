@@ -34,4 +34,4 @@
 
 ## release
 
-- 2026-12-29 v0.1.1 diagram-skills 0.1.1 names every helper script by its skill folder, so Claude Code and Codex both find it (DSKI-19); the parse check says how to install its packages and exits 2 (DSKI-20). Not yet tested in Codex with a model. First release with the diagram pane, a Claude Code mod (DSKI-18): a /diagram command and a show_diagram tool. The licence changes from MIT to MIT AND EPL-2.0 AND BSD-2-Clause, for the bundled renderer, and the plugin grows from about 1 MB to about 6 MB.
+- 2026-12-29 v0.2.0 diagram-skills 0.2.0 names every helper script by its skill folder, so Claude Code and Codex both find it (DSKI-19); the parse check says how to install its packages and exits 2 (DSKI-20). Not yet tested in Codex with a model. New: the diagram pane, a Claude Code mod (DSKI-18) with a /diagram command and a show_diagram tool; it works in Claude Code, not in Codex. The plugin is about 6 MB, from about 1 MB. The plugin's own code stays MIT. It now ships unmodified copies of elkjs (EPL-2.0) and code from entities (BSD-2-Clause) for the pane.

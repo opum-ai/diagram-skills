@@ -98,8 +98,8 @@ release tag:
 /plugin install diagram-skills@opum
 ```
 
-Releases after v0.1.0 include the [diagram pane](#the-diagram-pane); if your
-installed copy has no pane, run `/plugin update diagram-skills@opum`. To work
+v0.2.0 and later include the [diagram pane](#the-diagram-pane), in Claude Code; if
+your installed copy has no pane, run `/plugin update diagram-skills@opum`. To work
 from a checkout instead, or to try unreleased changes:
 
 ```bash
@@ -236,7 +236,7 @@ and without the skill, then `python3 evals/grade.py <run-dir> --eval <id>`.
 
 ## License
 
-MIT AND EPL-2.0 AND BSD-2-Clause. The plugin's own code is MIT
-([LICENSE](LICENSE)); the copied renderer carries beautiful-mermaid and mermaid
-(MIT), entities (BSD-2-Clause) and the unmodified elkjs file (EPL-2.0). The
-licence texts and notices are in [renderer/licenses/](renderer/licenses/).
+MIT AND EPL-2.0 AND BSD-2-Clause. The plugin's own code stays MIT. It now ships unmodified copies of elkjs (EPL-2.0) and code from entities (BSD-2-Clause) for the pane.
+The MIT text is in [LICENSE](LICENSE). The pane also carries beautiful-mermaid and
+mermaid (MIT). The licence texts and notices are in
+[renderer/licenses/](renderer/licenses/).
