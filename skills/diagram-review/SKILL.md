@@ -5,6 +5,11 @@ description: Validate and critique Mermaid diagrams in Markdown docs, ADRs, READ
 
 # diagram-review
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder.
+
 Checks diagrams the way a careful reviewer would. The first two questions are
 cheap and mechanical: does it render, and does it follow the rules? The third
 is the one that matters: is it true? The other five diagram skills draw;
@@ -18,8 +23,8 @@ this one judges, and it owns the engine they all call.
 | diagram-plan | Quest dependency and milestone views |
 | diagram-data | ER and schema diagrams |
 
-`<engine>` below is `${CLAUDE_SKILL_DIR}/scripts`. Sibling skills reach it at
-`${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+`<engine>` below is `<skill-dir>/scripts`. Sibling skills reach it at
+`<skill-dir>/../diagram-review/scripts`.
 
 ## Workflow
 
@@ -32,12 +37,12 @@ around it.
 
 ### 2. Run the three checks
 
-Set up once with `npm ci --prefix <engine> --no-audit --no-fund`. Then:
+Set up once with `npm ci --prefix "<engine>" --no-audit --no-fund`. Then:
 
 ```bash
-node    <engine>/mermaid-check.mjs <paths>
-python3 <engine>/diagram_lint.py   <paths> [--level beginner|intermediate|advanced]
-python3 <engine>/diagram_truth.py  --root <repo root> <paths>
+node    "<engine>/mermaid-check.mjs" <paths>
+python3 "<engine>/diagram_lint.py"   <paths> [--level beginner|intermediate|advanced]
+python3 "<engine>/diagram_truth.py"  --root <repo root> <paths>
 ```
 
 Exit 2 from the parse check is an install problem, not a verdict. Fix the
@@ -95,10 +100,10 @@ and source diffs cleanly. When the user needs a picture file for slides,
 email or Confluence, use `<engine>/diagram_export.py`:
 
 ```bash
-python3 <engine>/diagram_export.py install          # prints the cost (~650 MB); installs nothing
-python3 <engine>/diagram_export.py install --yes    # only after the user agrees to that cost
-python3 <engine>/diagram_export.py export --format svg|png|both --out <dir> <files>
-python3 <engine>/diagram_export.py uninstall        # removes its cache directory, nothing else
+python3 "<engine>/diagram_export.py" install          # prints the cost (~650 MB); installs nothing
+python3 "<engine>/diagram_export.py" install --yes    # only after the user agrees to that cost
+python3 "<engine>/diagram_export.py" export --format svg|png|both --out <dir> <files>
+python3 "<engine>/diagram_export.py" uninstall        # removes its cache directory, nothing else
 ```
 
 Every diagram is parse-checked before rendering, and a failure is refused.
