@@ -1,6 +1,6 @@
 ---
 name: diagram-architecture
-description: Explain and diagram a software system's architecture as C4 views - system context, containers, components - drawn from the actual repository, manifests, compose files and lore docs, never from a generic template. Produces a Mermaid diagram plus a plain-English explanation pitched to the reader (beginner, intermediate or advanced), with every box traced to a real path. Use this skill whenever someone asks how a system or repo is structured, what talks to what, for an architecture overview or C4 diagram, to onboard someone to a codebase, to document services for an arc42 or lore reference doc, or says "draw the architecture", "show me the big picture" or "what are the moving parts" - even if they never say C4 or diagram. For step-by-step flows or lifecycles use diagram-process; for database tables use diagram-data; for task plans use diagram-plan.
+description: Explain and diagram a software system's architecture as C4 views - system context, containers, components - drawn from the actual repository, manifests, compose files and docs bundle, never from a generic template. Produces a Mermaid diagram plus a plain-English explanation pitched to the reader (beginner, intermediate or advanced), with every box traced to a real path. Use this skill whenever someone asks how a system or repo is structured, what talks to what, for an architecture overview or C4 diagram, to onboard someone to a codebase, to document services for an arc42 or reference page, or says "draw the architecture", "show me the big picture" or "what are the moving parts" - even if they never say C4 or diagram. For step-by-step flows or lifecycles use diagram-process; for database tables use diagram-data; for task plans use diagram-plan.
 ---
 
 # diagram-architecture
@@ -10,6 +10,11 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder. A short path from a
 skill list (such as `r1/...`) must first be turned into the absolute one.
+
+**Which command.** The commands below are the 1.0 ones, `opum-tasks` and `opum-context` (before 1.0:
+`quest` and `lore`). Before the first one, look at the project: with `.opum/tasks` or `.opum/context`, use
+them; with only `.quest` or `.lore`, use `quest` or `lore`; in any other case, or if a command is missing,
+follow `<skill-dir>/../diagram-review/references/commands.md`.
 
 Answers "what is this system, and what are its parts?" with C4 views that
 are true to the repository in front of you. The usual failure is the
@@ -38,7 +43,7 @@ level as in `levels.md`; it caps nodes at 7, 12 or 20.
 
 ```bash
 python3 "<engine>/repo_inventory.py" --root <repo>
-lore query "architecture" --limit 5      # if the repo has a lore bundle
+opum-context query "architecture" --limit 5      # if the repo has a docs bundle
 ```
 
 The inventory lists deployable units (manifests, Dockerfiles, compose
@@ -119,9 +124,9 @@ data."
 
 ### 6. Persist, when it documents the system
 
-Put it in the architecture Reference doc (`lore query`, then edit, or
-`lore new reference "Architecture overview"`), and link the Quest task it
-serves (`persisting.md`). Run `lore check`.
+Put it in the architecture Reference doc (`opum-context query`, then edit, or
+`opum-context new reference "Architecture overview"`), and link the task it
+serves (`persisting.md`). Run `opum-context check`.
 
 ## What not to do
 

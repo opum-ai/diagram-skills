@@ -99,7 +99,7 @@ stateDiagram-v2
   %% ref refunded = path:src/orders/states.py#REFUNDED
 ```
 
-For `erDiagram`, `classDiagram` and Quest plans, generate rather than
+For `erDiagram`, `classDiagram` and task plans, generate rather than
 write: `schema_er.py` and `quest_graph.py` emit profile-clean output with
 refs already attached.
 
