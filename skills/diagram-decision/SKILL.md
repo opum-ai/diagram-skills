@@ -1,6 +1,6 @@
 ---
 name: diagram-decision
-description: Explain and diagram a technical decision - the question, the options considered, the trade-off of each and the path chosen - for an architecture decision record (ADR), a Quest decision (DEC-N) or a design discussion, plus how decisions relate over time (supersedes, requires). Reads the real ADR and Quest decision, so the chosen path in the picture always matches the record, and pairs the diagram with a plain-English explanation at the reader's level. Use this skill whenever someone asks to visualise or explain an ADR or design decision, compare options with a diagram, show why we chose X over Y, write up a decision for stakeholders, show which decisions superseded which, or add a diagram to an ADR - even if they just say "make the trade-off clear". For the system the decision is about use diagram-architecture; for task plans use diagram-plan.
+description: Explain and diagram a technical decision - the question, the options considered, the trade-off of each and the path chosen - for an architecture decision record (ADR), a tracker decision (DEC-N) or a design discussion, plus how decisions relate over time (supersedes, requires). Reads the real ADR and tracker decision, so the chosen path in the picture always matches the record, and pairs the diagram with a plain-English explanation at the reader's level. Use this skill whenever someone asks to visualise or explain an ADR or design decision, compare options with a diagram, show why we chose X over Y, write up a decision for stakeholders, show which decisions superseded which, or add a diagram to an ADR - even if they just say "make the trade-off clear". For the system the decision is about use diagram-architecture; for task plans use diagram-plan.
 ---
 
 # diagram-decision
@@ -10,6 +10,13 @@ one on your "Base directory for this skill" line, or, without that line, the fol
 SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
 the quotes: commands run from the user's project, not from this folder. A short path from a
 skill list (such as `r1/...`) must first be turned into the absolute one.
+
+**Which command.** The commands below are the 1.0 ones, `opum-tasks` and `opum-context` (before 1.0:
+`quest` and `lore`). Before the first one, look at the project: with `.opum/tasks` or `.opum/context`, use
+them; with only `.quest` or `.lore`, use `quest` or `lore`; in any other case, or if a command is missing,
+follow `<skill-dir>/../diagram-review/references/commands.md`.
+If a write exits 6 and names `migrate`, nothing was saved: say so. Moving or starting a project (`migrate`,
+`init`) is the person's decision: ask first.
 
 Answers "what did we decide, against which options, and why?" A decision
 diagram earns its place when a reader must see the alternatives side by side
@@ -25,21 +32,21 @@ live in `<skill-dir>/../diagram-review/references/`.
 ### 1. Read the record
 
 ```bash
-lore query "<decision topic>" --type ADR --limit 5
-lore read adr/<id>
-quest decision list --json            # or: quest decision view DEC-N --json
+opum-context query "<decision topic>" --type ADR --limit 5
+opum-context read adr/<id>
+opum-tasks decision list --json            # or: opum-tasks decision view DEC-N --json
 ```
 
 Take the options from the ADR's Context (or MADR's Considered Options), the
 outcome from its Decision section, and the status from its Status section.
-A Quest decision gives `title`, `context`, `outcome` and `status`
-(proposed, accepted or superseded). An ADR that mirrors a Quest decision
-carries a `dec-N` tag. If the ADR and the Quest decision disagree, report
+A tracker decision gives `title`, `context`, `outcome` and `status`
+(proposed, accepted or superseded). An ADR that mirrors a tracker decision
+carries a `dec-N` tag. If the ADR and the tracker decision disagree, report
 the disagreement; do not draw either side.
 
 If there is no record yet, as in a live design discussion, draw from what
 the user stated. Mark the decision **proposed**, and offer to record it
-(`lore new adr`, `quest decision create`).
+(`opum-context new adr`, `opum-tasks decision create`).
 
 ### 2. Pick the form
 
@@ -47,7 +54,7 @@ the user stated. Mark the decision **proposed**, and offer to record it
 |---|---|
 | The options and the chosen one, with trade-offs | **Options view:** `flowchart TD`, question → options → outcome |
 | A choice that depends on conditions | **Decision tree:** `flowchart TD` with diamond conditions |
-| How decisions replaced or depend on each other | **History view:** `flowchart LR` of ADRs with `supersedes` and `requires` edges, from `lore graph --json` |
+| How decisions replaced or depend on each other | **History view:** `flowchart LR` of ADRs with `supersedes` and `requires` edges, from `opum-context graph --json` |
 
 ### 3. Draw the options view
 
@@ -74,7 +81,7 @@ flowchart TD
   and border repeat it, never replace it.
 - Put each option's deciding trade-off in its label, in the ADR's words,
   shortened.
-- Cite the question to the Quest decision and the options to the ADR.
+- Cite the question to the tracker decision and the options to the ADR.
 
 ### 4. Check, including the chosen path
 
@@ -93,7 +100,7 @@ work"; an advanced reader gets the version pin and what would reopen it.
 ### 6. Persist
 
 A decision diagram belongs inside its ADR, under Context or Decision
-(`persisting.md`). Keep the ADR's required sections intact. Run `lore check`.
+(`persisting.md`). Keep the ADR's required sections intact. Run `opum-context check`.
 
 ## What not to do
 

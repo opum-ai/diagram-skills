@@ -14,15 +14,15 @@ every node, and check that the prose and the picture agree.
 
 | Diagram | Read | Command |
 |---|---|---|
-| Architecture | Repository tree, manifests, compose files, lore docs | `python3 "<engine>/repo_inventory.py" --root .`, then `lore query "<system>" --limit 5` and `lore read <id>` |
+| Architecture | Repository tree, manifests, compose files, docs bundle | `python3 "<engine>/repo_inventory.py" --root .`, then `opum-context query "<system>" --limit 5` and `opum-context read <id>` |
 | Process | The code or runbook that defines each step | Read the handler, state enum or runbook; note `file#symbol` for each step |
-| Decision | The ADR and the Quest decision | `lore read adr/<id>`, `quest decision view DEC-N --json` |
-| Plan | Quest tasks and milestones | `python3 "<engine>/quest_graph.py" deps ...` generates the diagram |
+| Decision | The ADR and the tracker decision | `opum-context read adr/<id>`, `opum-tasks decision view DEC-N --json` |
+| Plan | Tracker tasks and milestones | `python3 "<engine>/quest_graph.py" deps ...` generates the diagram |
 | Data | DDL, migrations or model files | `python3 "<engine>/schema_er.py" db/migrations` generates the diagram |
 
 `<engine>` is `<skill-dir>/../diagram-review/scripts`.
 
-If a source cannot be read (no repository access, no Quest workspace), say
+If a source cannot be read (no repository access, no tracker), say
 so in the explanation and draw only what the user told you. Do not fill
 the gap from what systems like this usually contain.
 
@@ -39,7 +39,7 @@ checks it:
 |---|---|---|
 | `path` | `services/api` or `src/orders.py#place_order` | The path exists, and the symbol after `#` appears in it |
 | `schema` | `db/migrations/001_init.sql#orders` | The file defines the table, model, class, type or interface |
-| `quest` | `DSKI-5`, `DEC-1`, `M-2` | `quest task/decision/milestone view` finds it |
+| `quest` | `DSKI-5`, `DEC-1`, `M-2` | `opum-tasks task/decision/milestone view` finds it |
 | `lore` | `adr/0001-use-mermaid-in-markdown-as-the-diagram-notation` | `docs/<id>.md` exists |
 | `ext` | free text, e.g. `ext:Customers paying by card` | Always; it is listed as an assertion for a reviewer to judge |
 
@@ -48,7 +48,7 @@ something inside the repository that cannot be cited is a sign it was
 invented. Remove it, or name it in the prose as an assumption.
 
 For plan diagrams, add `%% edges: quest-dependencies`. The check then
-requires the drawn edges to equal Quest's `dependencies` exactly: nothing
+requires the drawn edges to equal the tracker's `dependencies` exactly: nothing
 missing, nothing extra.
 
 ## 3. Check

@@ -1,6 +1,6 @@
 ---
 name: diagram-plan
-description: Explain and diagram where the work stands - which tasks block which, what is ready to start, what each milestone contains, and the critical path - generated directly from the Quest tracker (`quest task list --json`, `quest milestone list --json`) so every task and dependency arrow is real, never remembered. Pairs the diagram with a plain-English status explanation at the reader's level. Use this skill whenever someone asks what's blocking what, what can start next, for a dependency graph, roadmap, milestone or status picture of the backlog, epic or project, "where are we", "what's left", or wants to show a stakeholder the plan - in any repository with a .quest workspace, even if they never mention Quest. Draws a Gantt only when real dates exist. For the decisions behind the plan use diagram-decision; for system structure use diagram-architecture.
+description: Explain and diagram where the work stands - which tasks block which, what is ready to start, what each milestone contains, and the critical path - generated directly from the task tracker (`opum-tasks task list --json`, `opum-tasks milestone list --json`) so every task and dependency arrow is real, never remembered. Pairs the diagram with a plain-English status explanation at the reader's level. Use this skill whenever someone asks what's blocking what, what can start next, for a dependency graph, roadmap, milestone or status picture of the backlog, epic or project, "where are we", "what's left", or wants to show a stakeholder the plan - in any repository with a task tracker (.opum/tasks or .quest), even if they never mention Quest. Draws a Gantt only when real dates exist. For the decisions behind the plan use diagram-decision; for system structure use diagram-architecture.
 ---
 
 # diagram-plan
@@ -11,10 +11,17 @@ SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every
 the quotes: commands run from the user's project, not from this folder. A short path from a
 skill list (such as `r1/...`) must first be turned into the absolute one.
 
+**Which command.** The commands below are the 1.0 ones, `opum-tasks` and `opum-context` (before 1.0:
+`quest` and `lore`). Before the first one, look at the project: with `.opum/tasks` or `.opum/context`, use
+them; with only `.quest` or `.lore`, use `quest` or `lore`; in any other case, or if a command is missing,
+follow `<skill-dir>/../diagram-review/references/commands.md`.
+If a write exits 6 and names `migrate`, nothing was saved: say so. Moving or starting a project (`migrate`,
+`init`) is the person's decision: ask first.
+
 Answers "what blocks what, and where are we?" Plan diagrams go wrong when
 they are drawn from memory: a dependency that was never recorded, a task
 already done drawn as open. So this skill does not hand-draw plans. It
-generates them from Quest's own records, and the truth check re-derives
+generates them from the tracker's own records, and the truth check re-derives
 every edge.
 
 `<engine>` is `<skill-dir>/../diagram-review/scripts`; shared rules
@@ -39,7 +46,7 @@ filters:
 - `--label <label>`, `--milestone <M-n>`.
 - `--ids A,B,C`: an exact set, such as one task and its prerequisites.
 
-Use `quest task list --ready --json` to name what can start now.
+Use `opum-tasks task list --ready --json` to name what can start now.
 
 ### 2. Generate
 
@@ -61,12 +68,12 @@ The output is a profile-clean Mermaid fence with:
 Exit 3 means the slice is over the cap; narrow it, or draw one diagram per
 milestone. **Do not hand-edit the generated edges.** If the plan looks
 wrong, the tracker is wrong. Say so, and offer to fix the record
-(`quest task edit <id> --add-dependency ...`) rather than the picture.
+(`opum-tasks task edit <id> --add-dependency ...`) rather than the picture.
 
 ### 3. Check
 
 Run the three checks in `checks.md`. For plan diagrams the truth check
-compares drawn edges with Quest's `dependencies` exactly, so a stale
+compares drawn edges with the tracker's `dependencies` exactly, so a stale
 snapshot fails it.
 
 ### 4. Explain
@@ -90,8 +97,8 @@ a snapshot in a Story or Epic, date it ("as of 2026-10-05") and keep the
 
 ## What not to do
 
-- Do not draw dependencies Quest does not record, even obvious ones; add
-  them to Quest first.
+- Do not draw dependencies the tracker does not record, even obvious ones; add
+  them to the tracker first.
 - Do not draw a Gantt from guessed dates; use the dependency view.
 - Do not show done work when the question is what is left.
 

@@ -1,6 +1,6 @@
 ---
 name: diagram-review
-description: Validate and critique Mermaid diagrams in Markdown docs, ADRs, READMEs, PR descriptions or a reply. Checks that each diagram parses under the Mermaid version GitHub renders, follows the accessible profile (accTitle/accDescr, quoted labels, legend, colour never the only signal), stays within the reader's node cap, and is true - every node traced to a real file, Quest record or lore doc, with prose that says what the picture shows. Use this skill whenever someone asks to check, review, lint, validate, fix or audit a diagram, when a Mermaid diagram fails to render on GitHub, when a docs PR adds or changes diagrams, or before publishing any diagram another diagram-* skill drew, even if they only say "does this look right". Also owns the shared engine and references the other diagram skills use. To draw a new diagram, use diagram-architecture, diagram-process, diagram-decision, diagram-plan or diagram-data instead.
+description: Validate and critique Mermaid diagrams in Markdown docs, ADRs, READMEs, PR descriptions or a reply. Checks that each diagram parses under the Mermaid version GitHub renders, follows the accessible profile (accTitle/accDescr, quoted labels, legend, colour never the only signal), stays within the reader's node cap, and is true - every node traced to a real file, tracker record or docs page, with prose that says what the picture shows. Use this skill whenever someone asks to check, review, lint, validate, fix or audit a diagram, when a Mermaid diagram fails to render on GitHub, when a docs PR adds or changes diagrams, or before publishing any diagram another diagram-* skill drew, even if they only say "does this look right". Also owns the shared engine and references the other diagram skills use. To draw a new diagram, use diagram-architecture, diagram-process, diagram-decision, diagram-plan or diagram-data instead.
 ---
 
 # diagram-review
@@ -11,6 +11,13 @@ SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every
 the quotes: commands run from the user's project, not from this folder. A short path from a
 skill list (such as `r1/...`) must first be turned into the absolute one.
 
+**Which command.** The commands below are the 1.0 ones, `opum-tasks` and `opum-context` (before 1.0:
+`quest` and `lore`). Before the first one, look at the project: with `.opum/tasks` or `.opum/context`, use
+them; with only `.quest` or `.lore`, use `quest` or `lore`; in any other case, or if a command is missing,
+follow `<skill-dir>/../diagram-review/references/commands.md`.
+If a write exits 6 and names `migrate`, nothing was saved: say so. Moving or starting a project (`migrate`,
+`init`) is the person's decision: ask first.
+
 Checks diagrams the way a careful reviewer would. The first two questions are
 cheap and mechanical: does it render, and does it follow the rules? The third
 is the one that matters: is it true? The other five diagram skills draw;
@@ -20,8 +27,8 @@ this one judges, and it owns the engine they all call.
 |---|---|
 | diagram-architecture | C4 context, container and component views |
 | diagram-process | Flows, lanes, sequences and state machines |
-| diagram-decision | ADR and Quest decision diagrams |
-| diagram-plan | Quest dependency and milestone views |
+| diagram-decision | ADR and tracker decision diagrams |
+| diagram-plan | Task dependency and milestone views |
 | diagram-data | ER and schema diagrams |
 
 `<engine>` below is `<skill-dir>/scripts`. Sibling skills reach it at
@@ -91,7 +98,7 @@ get an `ext:` ref to make the check pass.
 
 `.github/workflows/ci.yml` runs the parse check over `docs/` and `skills/`,
 self-tests the gate (`tests/mermaid_selftest.sh` proves broken diagrams fail
-and fixed ones pass), lints, and runs `lore check`. `lore check` never looks
+and fixed ones pass), lints, and runs `opum-context check`. `opum-context check` never looks
 inside a Mermaid fence, so this gate is the only one on diagram syntax.
 
 ## Exporting images (opt-in)
@@ -130,5 +137,6 @@ complete.
 - `references/accessibility.md`: accTitle/accDescr, colour and legends, the measured palette.
 - `references/levels.md`: beginner, intermediate and advanced caps and explanations.
 - `references/truth.md`: reading the source, `%% ref` kinds, the prose-agreement checklist.
-- `references/persisting.md`: where diagrams live in lore and how they link to Quest.
+- `references/persisting.md`: where diagrams live in the docs bundle and how they link to tasks.
+- `references/commands.md`: which tracker and docs command the project's folder calls for.
 - `scripts/`: `mermaid-check.mjs`, `diagram_lint.py`, `diagram_truth.py`, the generators `quest_graph.py`, `schema_er.py`, `repo_inventory.py`, and the opt-in `diagram_export.py`.

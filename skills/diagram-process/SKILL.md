@@ -11,6 +11,13 @@ SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every
 the quotes: commands run from the user's project, not from this folder. A short path from a
 skill list (such as `r1/...`) must first be turned into the absolute one.
 
+**Which command.** The commands below are the 1.0 ones, `opum-tasks` and `opum-context` (before 1.0:
+`quest` and `lore`). Before the first one, look at the project: with `.opum/tasks` or `.opum/context`, use
+them; with only `.quest` or `.lore`, use `quest` or `lore`; in any other case, or if a command is missing,
+follow `<skill-dir>/../diagram-review/references/commands.md`.
+If a write exits 6 and names `migrate`, nothing was saved: say so. Moving or starting a project (`migrate`,
+`init`) is the person's decision: ask first.
+
 Answers "what happens, in what order, and who does it?" Processes are where
 diagrams beat prose: order, branching and hand-offs are hard to hold in a
 paragraph. They are also where models drop the steps that matter. Error
@@ -41,8 +48,8 @@ flowchart, in plain words. Set the level as in `levels.md`.
 - **State machines:** find the enum or status field and every place that
   assigns it. The transitions are those assignments, not the ones you
   would expect.
-- **Runbooks and specs:** `lore query "<process>" --limit 5`, then
-  `lore read <id>`. Each numbered step is a node.
+- **Runbooks and specs:** `opum-context query "<process>" --limit 5`, then
+  `opum-context read <id>`. Each numbered step is a node.
 - **Then look for what is easy to miss:** the failure branch (timeouts,
   validation errors, retries), the async hand-off, the step a human does.
   If the source has no error handling, the diagram shows none, and the
@@ -82,7 +89,7 @@ with the bank", an advanced reader gets `charge()` and the timeout value.
 ### 6. Persist, when it documents the system
 
 A lifecycle or workflow that will stay true belongs in its Spec or Runbook
-(`persisting.md`). Name the Quest task it serves, and run `lore check`.
+(`persisting.md`). Name the task it serves, and run `opum-context check`.
 
 ## What not to do
 
@@ -101,6 +108,6 @@ From `<skill-dir>/../diagram-review/references/`:
 - `truth.md`: citing each step with `%% ref`; the prose-agreement checklist.
 - `accessibility.md`: accTitle/accDescr, legends, palette.
 - `checks.md`: the parse, lint and truth loop.
-- `persisting.md`: where process diagrams live in lore.
+- `persisting.md`: where process diagrams live in the docs bundle.
 
 In this skill: `examples/` holds a worked lifecycle from a real repository.
