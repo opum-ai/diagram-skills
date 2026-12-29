@@ -22,11 +22,11 @@ def test_the_folder_decides(tmp_path, monkeypatch, folders, installed, expected,
     monkeypatch.setattr(shutil, "which", lambda name: f"/bin/{name}" if name in installed else None)
     command, said = tracker.command(tmp_path / "src")  # from a subfolder
     assert command == f"/bin/{expected}"
-    assert ("opum-tasks migrate" in (said or "")) is note
+    assert ("ask first" in (said or "")) is note
 
 
 @pytest.mark.parametrize("folders,installed,message", [
-    ([], ["opum-tasks", "quest"], "opum-tasks init"),
+    ([], ["opum-tasks", "quest"], "ask first"),
     ([".opum/tasks", ".quest"], ["quest"], "opum add tasks"),
     ([".quest"], [], "opum add tasks"),
 ])

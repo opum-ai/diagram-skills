@@ -21,8 +21,8 @@ def command(start: Path) -> tuple[str, str | None]:
         if new or old or (folder / ".git").exists():
             break
     if not (new or old):
-        raise NoTracker("this project has no tracker (no .opum/tasks and no .quest). `opum-tasks init` starts one; "
-                        "`opum add tasks` installs the command.")
+        raise NoTracker("this project has no tracker (no .opum/tasks and no .quest). Starting one (`opum-tasks init`) "
+                        "is the person's decision: ask first.")
     if not new and (quest := shutil.which("quest")):
         return quest, None
     found = shutil.which("opum-tasks")
@@ -31,4 +31,4 @@ def command(start: Path) -> tuple[str, str | None]:
     if new:
         return found, None
     return found, ("`quest` is not installed, so the .quest records are read with `opum-tasks`, which does not write "
-                   "to them. `opum-tasks migrate` moves the project to .opum/tasks.")
+                   "to them. Moving the project (`opum-tasks migrate`) is the person's decision: ask first.")
