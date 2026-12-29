@@ -15,9 +15,25 @@
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { createRequire } from 'node:module';
-import { JSDOM } from 'jsdom';
+import { fileURLToPath } from 'node:url';
 
-const MERMAID_VERSION = createRequire(import.meta.url)('mermaid/package.json').version;
+// The parser's packages are not shipped with the plugin. Without them nothing can be checked:
+// name the one command that installs them and exit 2 (environment), never 1 (a diagram verdict).
+let JSDOM, mermaid, MERMAID_VERSION;
+try {
+  ({ JSDOM } = await import('jsdom'));
+  MERMAID_VERSION = createRequire(import.meta.url)('mermaid/package.json').version;
+} catch (e) {
+  notInstalled(e);
+}
+
+function notInstalled(e) {
+  if (e.code !== 'ERR_MODULE_NOT_FOUND' && e.code !== 'MODULE_NOT_FOUND') throw e;
+  const here = fileURLToPath(new URL('.', import.meta.url)).replace(/[\\/]$/, '');
+  console.error('The parse check is not installed, so no diagram was checked. Run this once, then check again:');
+  console.error(`  npm ci --prefix "${here}" --no-audit --no-fund`);
+  process.exit(2);
+}
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true });
 globalThis.window = dom.window;
@@ -25,7 +41,11 @@ globalThis.document = dom.window.document;
 for (const k of ['DOMParser', 'Element', 'HTMLElement', 'Node', 'navigator']) {
   if (!(k in globalThis)) globalThis[k] = dom.window[k];
 }
-const { default: mermaid } = await import('mermaid');
+try {
+  ({ default: mermaid } = await import('mermaid'));
+} catch (e) {
+  notInstalled(e);
+}
 mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
 
 // Messages that mean "the diagram text is invalid" (jison, Langium/chevrotain, detector).
