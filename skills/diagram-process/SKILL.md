@@ -5,14 +5,19 @@ description: Explain and diagram how something happens - a workflow, request pat
 
 # diagram-process
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Write that full path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder.
+
 Answers "what happens, in what order, and who does it?" Processes are where
 diagrams beat prose: order, branching and hand-offs are hard to hold in a
 paragraph. They are also where models drop the steps that matter. Error
 paths and activations are the weakest dimension in MermaidSeqBench, so this
 skill makes you look for them.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is `<skill-dir>/../diagram-review/scripts`; shared rules
+live in `<skill-dir>/../diagram-review/references/`.
 
 ## Workflow
 
@@ -88,7 +93,7 @@ A lifecycle or workflow that will stay true belongs in its Spec or Runbook
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `<skill-dir>/../diagram-review/references/`:
 
 - `mermaid-profile.md`: templates for flowchart, sequence and state; parse traps.
 - `levels.md`: caps and explanation patterns per reader.
