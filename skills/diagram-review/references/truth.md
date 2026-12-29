@@ -1,5 +1,9 @@
 # Drawing true diagrams
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
+
 Models get the boxes roughly right and the arrows mostly wrong, and they
 draw the architecture they expect instead of the one in front of them. In
 the R2ABench study, node F1 was about 0.5–0.67 against an edge F1 of about
@@ -10,13 +14,13 @@ every node, and check that the prose and the picture agree.
 
 | Diagram | Read | Command |
 |---|---|---|
-| Architecture | Repository tree, manifests, compose files, lore docs | `python3 <engine>/repo_inventory.py --root .`, then `lore query "<system>" --limit 5` and `lore read <id>` |
+| Architecture | Repository tree, manifests, compose files, lore docs | `python3 "<engine>/repo_inventory.py" --root .`, then `lore query "<system>" --limit 5` and `lore read <id>` |
 | Process | The code or runbook that defines each step | Read the handler, state enum or runbook; note `file#symbol` for each step |
 | Decision | The ADR and the Quest decision | `lore read adr/<id>`, `quest decision view DEC-N --json` |
-| Plan | Quest tasks and milestones | `python3 <engine>/quest_graph.py deps ...` generates the diagram |
-| Data | DDL, migrations or model files | `python3 <engine>/schema_er.py db/migrations` generates the diagram |
+| Plan | Quest tasks and milestones | `python3 "<engine>/quest_graph.py" deps ...` generates the diagram |
+| Data | DDL, migrations or model files | `python3 "<engine>/schema_er.py" db/migrations` generates the diagram |
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+`<engine>` is `<skill-dir>/../diagram-review/scripts`.
 
 If a source cannot be read (no repository access, no Quest workspace), say
 so in the explanation and draw only what the user told you. Do not fill
@@ -50,7 +54,7 @@ missing, nothing extra.
 ## 3. Check
 
 ```bash
-python3 <engine>/diagram_truth.py --root . <doc.md>
+python3 "<engine>/diagram_truth.py" --root . <doc.md>
 ```
 
 Errors are untraced nodes (no `%% ref`), unresolved refs (the target is

@@ -5,14 +5,20 @@ description: Explain and diagram where the work stands - which tasks block which
 
 # diagram-plan
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
+
 Answers "what blocks what, and where are we?" Plan diagrams go wrong when
 they are drawn from memory: a dependency that was never recorded, a task
 already done drawn as open. So this skill does not hand-draw plans. It
 generates them from Quest's own records, and the truth check re-derives
 every edge.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is `<skill-dir>/../diagram-review/scripts`; shared rules
+live in `<skill-dir>/../diagram-review/references/`.
 
 ## Workflow
 
@@ -38,7 +44,7 @@ Use `quest task list --ready --json` to name what can start now.
 ### 2. Generate
 
 ```bash
-python3 <engine>/quest_graph.py deps --open --level intermediate \
+python3 "<engine>/quest_graph.py" deps --open --level intermediate \
   --title "Open work on the diagram suite" --markdown > /tmp/plan.md
 ```
 
@@ -91,7 +97,7 @@ a snapshot in a Story or Epic, date it ("as of 2026-10-05") and keep the
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `<skill-dir>/../diagram-review/references/`:
 
 - `levels.md`: caps and explanation patterns per reader.
 - `truth.md`: how `%% edges: quest-dependencies` is checked.

@@ -1,11 +1,15 @@
 # The check loop
 
+`<skill-dir>` here is this skill's own folder, the one above the `references` folder that
+holds this file. Use its absolute path in its place and keep the quotes; a short path such as
+`r1/...` must first be turned into the absolute one.
+
 Every diagram skill runs these three checks before a diagram leaves the
 session, and loops back to the draft on any error. GenAIScript's repair loop
 and the VisPlotBench results show why: feeding the exact parser error back
 lifts valid Mermaid from about 69% to about 94%.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+`<engine>` is `<skill-dir>/../diagram-review/scripts`.
 
 ## One-time setup
 
@@ -13,7 +17,7 @@ The parse check needs the pinned Mermaid and jsdom (about 180 MB, no
 browser):
 
 ```bash
-npm ci --prefix <engine> --no-audit --no-fund
+npm ci --prefix "<engine>" --no-audit --no-fund
 ```
 
 If `npm` is unavailable, say the parse check could not run. Do not report
@@ -22,9 +26,9 @@ the diagram as validated.
 ## The three checks
 
 ```bash
-node    <engine>/mermaid-check.mjs <file.md|file.mmd|dir>       # 1. it parses (GitHub's Mermaid)
-python3 <engine>/diagram_lint.py   <file> [--level beginner]    # 2. profile, a11y, size, explanation
-python3 <engine>/diagram_truth.py  --root <repo> <file>         # 3. every node traces to a source
+node    "<engine>/mermaid-check.mjs" <file.md|file.mmd|dir>       # 1. it parses (GitHub's Mermaid)
+python3 "<engine>/diagram_lint.py"   <file> [--level beginner]    # 2. profile, a11y, size, explanation
+python3 "<engine>/diagram_truth.py"  --root <repo> <file>         # 3. every node traces to a source
 ```
 
 | Exit | mermaid-check | diagram_lint | diagram_truth |

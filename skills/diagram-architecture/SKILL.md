@@ -5,14 +5,20 @@ description: Explain and diagram a software system's architecture as C4 views - 
 
 # diagram-architecture
 
+**This skill's folder.** `<skill-dir>` below is the folder that contains this SKILL.md: the
+one on your "Base directory for this skill" line, or, without that line, the folder of the
+SKILL.md path you read. Use its absolute path in place of `<skill-dir>` in every command and keep
+the quotes: commands run from the user's project, not from this folder. A short path from a
+skill list (such as `r1/...`) must first be turned into the absolute one.
+
 Answers "what is this system, and what are its parts?" with C4 views that
 are true to the repository in front of you. The usual failure is the
 template: a model draws the architecture it expects (a load balancer, a
 cache, an auth service) instead of the one that exists. Every box here
 comes from evidence in the repository, and the checks prove it.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is `<skill-dir>/../diagram-review/scripts`; shared rules
+live in `<skill-dir>/../diagram-review/references/`.
 
 ## Workflow
 
@@ -31,7 +37,7 @@ level as in `levels.md`; it caps nodes at 7, 12 or 20.
 ### 2. Inventory before drawing
 
 ```bash
-python3 <engine>/repo_inventory.py --root <repo>
+python3 "<engine>/repo_inventory.py" --root <repo>
 lore query "architecture" --limit 5      # if the repo has a lore bundle
 ```
 
@@ -128,7 +134,7 @@ serves (`persisting.md`). Run `lore check`.
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `<skill-dir>/../diagram-review/references/`:
 
 - `levels.md`: caps and explanation patterns per reader.
 - `mermaid-profile.md`: syntax rules and traps.

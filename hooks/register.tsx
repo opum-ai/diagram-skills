@@ -317,6 +317,14 @@ async function systemName ($: EngineInterface): Promise<string> {
  * Only macOS has `open`; anywhere else the pane says where the page is and runs nothing.
  */
 async function openInBrowser ($: EngineInterface, source: string, title: string): Promise<void> {
+  try {
+    await writeAndOpen($, source, title)
+  } catch (error) {
+    await note($, `Could not open the diagram: ${error instanceof Error ? error.message : String(error)}`)
+  }
+}
+
+async function writeAndOpen ($: EngineInterface, source: string, title: string): Promise<void> {
   const key = await sha256(source)
   const base = `${$.plugin.root}/.cache`
   const dir = `${base}/diagram-pane`
