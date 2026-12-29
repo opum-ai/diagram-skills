@@ -17,34 +17,30 @@ import { join, extname } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-// The parser's packages are not shipped with the plugin. Without them nothing can be checked:
-// name the one command that installs them and exit 2 (environment), never 1 (a diagram verdict).
-let JSDOM, mermaid, MERMAID_VERSION;
+// The parser's packages are not shipped with the plugin. When they are missing or damaged nothing
+// can be checked: say why, name the one command that installs them and exit 2 (environment), never
+// 1 (a diagram verdict).
+let mermaid, MERMAID_VERSION;
 try {
-  ({ JSDOM } = await import('jsdom'));
+  const { JSDOM } = await import('jsdom');
   MERMAID_VERSION = createRequire(import.meta.url)('mermaid/package.json').version;
-} catch (e) {
-  notInstalled(e);
-}
-
-function notInstalled(e) {
-  if (e.code !== 'ERR_MODULE_NOT_FOUND' && e.code !== 'MODULE_NOT_FOUND') throw e;
-  const here = fileURLToPath(new URL('.', import.meta.url)).replace(/[\\/]$/, '');
-  console.error('The parse check is not installed, so no diagram was checked. Run this once, then check again:');
-  console.error(`  npm ci --prefix "${here}" --no-audit --no-fund`);
-  process.exit(2);
-}
-
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true });
-globalThis.window = dom.window;
-globalThis.document = dom.window.document;
-for (const k of ['DOMParser', 'Element', 'HTMLElement', 'Node', 'navigator']) {
-  if (!(k in globalThis)) globalThis[k] = dom.window[k];
-}
-try {
+  const dom = new JSDOM('<!doctype html><html><body></body></html>', { pretendToBeVisual: true });
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  for (const k of ['DOMParser', 'Element', 'HTMLElement', 'Node', 'navigator']) {
+    if (!(k in globalThis)) globalThis[k] = dom.window[k];
+  }
   ({ default: mermaid } = await import('mermaid'));
 } catch (e) {
-  notInstalled(e);
+  const here = fileURLToPath(new URL('.', import.meta.url)).replace(/[\\/]$/, '');
+  if (e?.code === 'ERR_MODULE_NOT_FOUND' || e?.code === 'MODULE_NOT_FOUND') {
+    console.error('The parse check is not installed, so no diagram was checked. Run this once, then check again:');
+  } else {
+    console.error(`The parse check could not load, so no diagram was checked: ${e?.stack ?? e}`);
+    console.error('Reinstall its packages, then check again:');
+  }
+  console.error(`  npm ci --prefix "${here}" --no-audit --no-fund`);
+  process.exit(2);
 }
 mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
 

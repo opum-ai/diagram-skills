@@ -1,4 +1,4 @@
-"""A fresh install has no node_modules: the parse check says how to get them and exits 2 (DSKI-20)."""
+"""A missing or damaged install: the parse check says how to repair it and exits 2 (DSKI-20)."""
 import shutil
 import subprocess
 from pathlib import Path
@@ -9,9 +9,14 @@ SCRIPT = Path(__file__).resolve().parents[1] / "skills/diagram-review/scripts/me
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
-def test_missing_packages_name_the_install_command(tmp_path):
+@pytest.mark.parametrize("damaged", [False, True], ids=["missing", "damaged"])
+def test_unloadable_packages_name_the_install_command(tmp_path, damaged):
     engine = tmp_path / "a path with spaces"
     engine.mkdir()
+    if damaged:
+        jsdom = engine / "node_modules" / "jsdom"
+        jsdom.mkdir(parents=True)
+        (jsdom / "index.js").write_text("throw new Error('damaged');\n")
     shutil.copy(SCRIPT, engine)
     diagram = tmp_path / "d.md"
     diagram.write_text("```mermaid\nflowchart LR\n  A --> B\n```\n")
