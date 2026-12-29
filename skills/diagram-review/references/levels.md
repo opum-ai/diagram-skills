@@ -82,7 +82,7 @@ No ids, no file names, and the one box that is not obvious gets a line.
 
 ## Persisted docs versus replies
 
-In a lore doc, set the level with `%% level: <level>` inside the fence, so
+In a docs-bundle page, set the level with `%% level: <level>` inside the fence, so
 the lint applies the right cap. In a reply, match the level of the reply's
 prose. A Mermaid fence counts as code in the plain-english styles. Diagram
 skills run when a picture was asked for or the answer has a shape, which

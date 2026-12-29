@@ -14,12 +14,12 @@ Each node names its source in a Mermaid comment line, which renderers ignore:
 Ref kinds and how each resolves (relative to --root):
     path:   the file or directory exists; with #symbol, the symbol appears in it
     schema: the file exists and defines the object (CREATE TABLE, model, class)
-    quest:  `quest task|decision|milestone view <id>` succeeds
+    quest:  `opum-tasks task|decision|milestone view <id>` succeeds (`quest` in a .quest project)
     lore:   docs/<id>.md exists in the bundle
     ext:    an external actor or system; never fails, but is listed as asserted
 
 A fence may also declare `%% edges: quest-dependencies`. Then every edge
-between two quest nodes must match Quest's `dependencies` exactly
+between two quest nodes must match the tracker's `dependencies` exactly
 (prerequisite --> dependent), and every dependency between drawn nodes must
 be drawn.
 
@@ -40,6 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagram_lint as dl  # noqa: E402
 from diagram_lint import flow_edges  # noqa: E402
+import tracker  # noqa: E402
 
 REF_RE = re.compile(r"^\s*%%\s*ref\s+(\S+)\s*=\s*(path|schema|quest|lore|ext):\s*(.+?)\s*$", re.M)
 EDGES_RE = re.compile(r"^\s*%%\s*edges:\s*quest-dependencies\s*$", re.M)
@@ -94,8 +95,8 @@ def resolve_schema(root: Path, target: str) -> str | None:
     return None
 
 
-# Saved `quest task|decision|milestone list --json` envelopes, keyed by id. When set,
-# lookups read these instead of calling quest (tests, evals, CI without a tracker).
+# Saved `task|decision|milestone list --json` envelopes, keyed by id. When set,
+# lookups read these instead of calling the tracker (tests, evals, CI without a tracker).
 SNAPSHOT: dict[str, dict] = {}
 
 
@@ -111,8 +112,8 @@ def _quest(root: str, kind: str, ident: str) -> dict | None:
     if SNAPSHOT:
         return SNAPSHOT.get(ident)
     try:
-        r = subprocess.run(["quest", kind, "view", ident, "--json"], cwd=root, capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired):
+        r = subprocess.run([tracker.command(Path(root))[0], kind, "view", ident, "--json"], cwd=root, capture_output=True, text=True, timeout=60)
+    except (tracker.NoTracker, OSError, subprocess.TimeoutExpired):
         return None
     if r.returncode != 0:
         return None
@@ -133,7 +134,12 @@ def quest_kind(ident: str) -> str:
 def resolve_quest(root: Path, target: str) -> str | None:
     ident = target.strip()
     if _quest(str(root), quest_kind(ident), ident) is None:
-        return f"Quest has no {quest_kind(ident)} `{ident}`"
+        try:
+            if not SNAPSHOT:
+                tracker.command(root)
+        except tracker.NoTracker as e:
+            return f"cannot look up `{ident}`: {e}"
+        return f"the tracker has no {quest_kind(ident)} `{ident}`"
     return None
 
 
@@ -161,9 +167,9 @@ def check_quest_edges(d: dl.Diagram, root: Path, refs: dict[str, tuple[str, str]
                 expected.add((by_id[dep], node))
     drawn = {e for e in flow_edges(d.src) if e[0] in qnodes and e[1] in qnodes}
     for a, b in sorted(drawn - expected):
-        out.append(Finding(d.where, f"{a}->{b}", "edge-not-in-source", "error", f"`{qnodes[a]}` --> `{qnodes[b]}` is drawn but Quest has no such dependency"))
+        out.append(Finding(d.where, f"{a}->{b}", "edge-not-in-source", "error", f"`{qnodes[a]}` --> `{qnodes[b]}` is drawn but the tracker has no such dependency"))
     for a, b in sorted(expected - drawn):
-        out.append(Finding(d.where, f"{a}->{b}", "edge-missing", "error", f"Quest says `{qnodes[b]}` depends on `{qnodes[a]}`, but the edge is not drawn"))
+        out.append(Finding(d.where, f"{a}->{b}", "edge-missing", "error", f"the tracker says `{qnodes[b]}` depends on `{qnodes[a]}`, but the edge is not drawn"))
     return out
 
 
@@ -197,12 +203,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", default=".", help="repository root that refs resolve against")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--quest-snapshot", action="append", default=[], metavar="FILE",
-                    help="saved `quest ... list --json` output to resolve quest refs against (repeatable)")
+                    help="saved `... list --json` tracker output to resolve quest refs against (repeatable)")
     a = ap.parse_args(argv)
     root = Path(a.root).resolve()
     SNAPSHOT.clear()
     _quest.cache_clear()
     load_snapshot(a.quest_snapshot)
+    if not SNAPSHOT:
+        try:
+            note = tracker.command(root)[1]
+        except tracker.NoTracker:
+            note = None  # reported on each quest ref that needs it
+        if note:
+            print(note, file=sys.stderr)
     findings: list[Finding] = []
     count = 0
     for target in a.paths:

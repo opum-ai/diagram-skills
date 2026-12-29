@@ -2,7 +2,7 @@
 
 Claude Code skills that explain **and** diagram architectures, processes,
 decisions, plans and data. Every diagram is Mermaid in Markdown, pitched to
-the reader's level, drawn from the real repository, Quest tracker and lore
+the reader's level, drawn from the real repository, task tracker and docs bundle
 docs, and checked before it ships: it parses under the Mermaid version
 GitHub renders, it follows an accessible profile, and every box traces to a
 real source.
@@ -25,10 +25,10 @@ explanation for the reader it was drawn for.
 
 | Skill | Answers | Draws from |
 |---|---|---|
-| `diagram-architecture` | What is this system, and what are its parts? | Repository tree, manifests, compose files, lore docs |
+| `diagram-architecture` | What is this system, and what are its parts? | Repository tree, manifests, compose files, docs bundle |
 | `diagram-process` | What happens, in what order, and who does it? | Code, runbooks, specs |
-| `diagram-decision` | What did we decide, against which options? | ADRs, Quest decisions |
-| `diagram-plan` | What blocks what, and where are we? | Quest tasks and milestones (generated) |
+| `diagram-decision` | What did we decide, against which options? | ADRs, tracker decisions |
+| `diagram-plan` | What blocks what, and where are we? | Tracker tasks and milestones (generated) |
 | `diagram-data` | What is the shape of the data? | Migrations, DDL, ORM models (generated from DDL) |
 | `diagram-review` | Is this diagram valid, legible and true? | The engine; also owns the shared rules |
 
@@ -79,11 +79,11 @@ through their sibling folder `../diagram-review/scripts`.
 |---|---|
 | `mermaid-check.mjs` | Parses every Mermaid fence with `mermaid.parse()` under jsdom, pinned to GitHub's Mermaid (11.17.2). No browser; about 40 ms per diagram |
 | `diagram_lint.py` | The profile, `accTitle`/`accDescr`, node caps, a legend wherever colour is used, an explanation next to the fence |
-| `diagram_truth.py` | Resolves each node's `%% ref` (path, schema, quest, lore, ext). Generated plans must match Quest's dependencies exactly |
+| `diagram_truth.py` | Resolves each node's `%% ref` (path, schema, quest, lore, ext). Generated plans must match the tracker's dependencies exactly |
 | `quest_graph.py`, `schema_er.py`, `repo_inventory.py` | Generate plan and ER diagrams from records; list a repository's real parts |
 | `diagram_export.py` | Opt-in SVG/PNG export through `mmdc`, about 650 MB, installed only on request |
 
-`lore check` never looks inside a Mermaid fence. CI therefore runs these
+`opum-context check` never looks inside a Mermaid fence. CI therefore runs these
 checks on every pull request, plus a self-test that proves the parser
 still fails broken diagrams.
 
@@ -109,8 +109,8 @@ claude --plugin-dir ./diagram-skills
 ```
 
 The engine needs Node 20+ and Python 3.9+. Plan diagrams need the
-[Quest](https://github.com/opum-ai/quest-cli) CLI; persisting to docs uses
-[lore](https://github.com/opum-ai/lore-cli).
+Opum Tasks CLI (`opum-tasks`, before 1.0 [`quest`](https://github.com/opum-ai/quest-cli)); persisting to docs uses
+Opum Context CLI (`opum-context`, before 1.0 [`lore`](https://github.com/opum-ai/lore-cli)).
 
 ## Usage
 

@@ -3,7 +3,7 @@
 A worked example of diagram-decision on this repository's first ADR. The
 options and the outcome come from
 `docs/adr/0001-use-mermaid-in-markdown-as-the-diagram-notation.md` and from
-`quest decision view DEC-1 --json`, which agree: Option A, accepted on
+`opum-tasks decision view DEC-1 --json`, which agree: Option A, accepted on
 2026-10-05.
 
 ## Intermediate: the options view

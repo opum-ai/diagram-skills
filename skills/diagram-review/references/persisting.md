@@ -1,6 +1,6 @@
-# Persisting diagrams in lore and linking them to Quest
+# Persisting diagrams in the docs bundle and linking them to tasks
 
-A diagram that explains the system belongs in the repository's lore docs,
+A diagram that explains the system belongs in the repository's docs bundle,
 next to the prose that explains it, so it is reviewed and kept current like
 code. A diagram that answers a passing question can stay in the reply.
 
@@ -14,8 +14,8 @@ rather than committing a snapshot, unless the user wants the snapshot.
 Find an existing home before creating one:
 
 ```bash
-lore query "<subject words>" --limit 5
-lore read <id>
+opum-context query "<subject words>" --limit 5
+opum-context read <id>
 ```
 
 | Diagram | Doc type | Home |
@@ -26,9 +26,9 @@ lore read <id>
 | Data model | Spec or Reference | The spec that owns the schema |
 | Plan snapshot | Story or Epic | Under the Story's notes, dated |
 
-To create a doc: `lore new reference "<title>"` (or `spec`, `adr`, `runbook`),
+To create a doc: `opum-context new reference "<title>"` (or `spec`, `adr`, `runbook`),
 then write the prose and the diagram outside any `<!-- lore:... -->` managed
-block. Never edit inside a managed block. `lore sync` owns those blocks.
+block. Never edit inside a managed block. `opum-context sync` owns those blocks.
 
 ## The shape inside a doc
 
@@ -46,23 +46,23 @@ block. Never edit inside a managed block. `lore sync` owns those blocks.
 
 ## Link it
 
-- **To the Quest task the diagram serves:** name the task id in the
+- **To the task the diagram serves:** name the task id in the
   surrounding prose (for example "Tracked by DSKI-8"). If the doc is a
-  Story, couple it with `lore link <story-id> <task-id>` (set
-  `LORE_QUEST_ACTOR`, `LORE_QUEST_ACTOR_KIND` and, for an agent,
-  `LORE_QUEST_ACCOUNTABLE_HUMAN` first).
-- **To a Quest decision:** an ADR that mirrors decision `DEC-N` carries the
+  Story, couple it with `opum-context link <story-id> <task-id>` (set
+  `OPUM_CONTEXT_QUEST_ACTOR`, `OPUM_CONTEXT_QUEST_ACTOR_KIND` and, for an agent,
+  `OPUM_CONTEXT_QUEST_ACCOUNTABLE_HUMAN` first; with `lore` the prefix is `LORE_QUEST_`).
+- **To a tracker decision:** an ADR that mirrors decision `DEC-N` carries the
   tag `dec-N` and names `DEC-N` in its Status section.
-- Every Quest write needs an actor declaration
+- Every tracker write needs an actor declaration
   (`--actor ... --actor-kind ...`). Agents are `delegated-agent` with
   `--accountable-human`.
 
 ## Close the loop
 
 ```bash
-lore sync      # regenerate managed blocks after any tracker change
-lore check     # must exit 0
+opum-context sync      # regenerate managed blocks after any tracker change
+opum-context check     # must exit 0
 ```
 
-`lore check` does not look inside Mermaid fences, so run the three checks in
+`opum-context check` does not look inside Mermaid fences, so run the three checks in
 `checks.md` as well.
