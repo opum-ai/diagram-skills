@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagram Data"
+  short_description: "Diagram data models from schema definitions"
+  default_prompt: "Use $diagram-data to help with this diagram task."

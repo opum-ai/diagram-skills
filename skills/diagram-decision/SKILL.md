@@ -1,6 +1,6 @@
 ---
 name: diagram-decision
-description: Explain and diagram a technical decision - the question, the options considered, the trade-off of each and the path chosen - for an architecture decision record (ADR), a Quest decision (DEC-N) or a design discussion, plus how decisions relate over time (supersedes, requires). Reads the real ADR and Quest decision, so the chosen path in the picture always matches the record, and pairs the diagram with a plain-English explanation at the reader's level. Use this skill whenever someone asks to visualise or explain an ADR or design decision, compare options with a diagram, show why we chose X over Y, write up a decision for stakeholders, show which decisions superseded which, or add a diagram to an ADR - even if they just say "make the trade-off clear". For the system the decision is about use diagram-architecture; for task plans use diagram-plan.
+description: Explain and diagram technical decisions, alternatives, trade-offs and chosen outcomes from ADRs, decision records or a user-described proposal. Use for decision trees, options diagrams and decision history. Match the recorded status and include a plain-English explanation. For work dependencies use diagram-plan.
 ---
 
 # diagram-decision
@@ -8,11 +8,14 @@ description: Explain and diagram a technical decision - the question, the option
 Answers "what did we decide, against which options, and why?" A decision
 diagram earns its place when a reader must see the alternatives side by side
 and see which branch was taken. The record is the authority. The diagram
-draws the ADR's options and its Decision exactly, and the checks fail if it
-marks a different path as chosen.
+draws the ADR's options and its Decision exactly, and manual review must confirm the
+chosen path; the scripts do not verify the decision outcome.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is the absolute path obtained by resolving
+`../diagram-review/scripts` relative to this installed skill directory.
+Shared rules live in `../diagram-review/references/`. Read
+[the runtime guide](../diagram-review/references/runtime.md) before running
+commands; never resolve these paths relative to the working repository.
 
 ## Workflow
 
@@ -98,7 +101,7 @@ A decision diagram belongs inside its ADR, under Context or Decision
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `../diagram-review/references/`:
 
 - `accessibility.md`: the `chosen` and `rejected` classes; legends.
 - `levels.md`: caps and explanation patterns per reader.

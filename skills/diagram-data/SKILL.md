@@ -1,6 +1,6 @@
 ---
 name: diagram-data
-description: Explain and diagram the shape of an application's data - tables, entities, keys and the relationships between them - as a Mermaid ER or class diagram generated or traced from the real schema (SQL migrations and DDL, Prisma, Django, SQLAlchemy, ActiveRecord or TypeScript models), with cardinality read from the schema rather than guessed, and a plain-English explanation at the reader's level. Use this skill whenever someone asks what the data model or database schema looks like, how tables or entities relate, what an order or user record holds, for an ER diagram, entity-relationship or schema diagram, a class diagram of domain models, or wants to document the data layer for onboarding or a spec - even if they only say "what do we store". For services and infrastructure use diagram-architecture; for how records change state use diagram-process.
+description: Explain and diagram application data models, entities, keys and relationships from SQL migrations, DDL or ORM definitions using Mermaid ER or class diagrams. Use for schema diagrams and data-layer documentation. Derive cardinality from constraints and include a plain-English explanation. For record lifecycles use diagram-process.
 ---
 
 # diagram-data
@@ -10,8 +10,11 @@ diagrams lie: one-to-many drawn as one-to-one, an optional key drawn as
 required. This skill reads both from the schema. For SQL it generates the
 diagram; for ORM models it traces each entity to its definition.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is the absolute path obtained by resolving
+`../diagram-review/scripts` relative to this installed skill directory.
+Shared rules live in `../diagram-review/references/`. Read
+[the runtime guide](../diagram-review/references/runtime.md) before running
+commands; never resolve these paths relative to the working repository.
 
 ## Workflow
 
@@ -85,7 +88,7 @@ after a migration rather than hand-editing. Run `lore check`.
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `../diagram-review/references/`:
 
 - `levels.md`: caps and explanation patterns per reader.
 - `truth.md`: `schema:` refs and the prose-agreement checklist.

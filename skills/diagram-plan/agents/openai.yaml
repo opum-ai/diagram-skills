@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagram Plan"
+  short_description: "Diagram Quest task dependencies and milestones"
+  default_prompt: "Use $diagram-plan to help with this diagram task."

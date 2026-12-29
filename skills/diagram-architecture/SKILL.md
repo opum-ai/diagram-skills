@@ -1,6 +1,6 @@
 ---
 name: diagram-architecture
-description: Explain and diagram a software system's architecture as C4 views - system context, containers, components - drawn from the actual repository, manifests, compose files and lore docs, never from a generic template. Produces a Mermaid diagram plus a plain-English explanation pitched to the reader (beginner, intermediate or advanced), with every box traced to a real path. Use this skill whenever someone asks how a system or repo is structured, what talks to what, for an architecture overview or C4 diagram, to onboard someone to a codebase, to document services for an arc42 or lore reference doc, or says "draw the architecture", "show me the big picture" or "what are the moving parts" - even if they never say C4 or diagram. For step-by-step flows or lifecycles use diagram-process; for database tables use diagram-data; for task plans use diagram-plan.
+description: Explain and diagram a software system from its repository, manifests and documentation using Mermaid C4-style context, container or component views. Use for architecture overviews, service relationships and codebase onboarding. Trace components to evidence and include an explanation for the reader. For execution order use diagram-process; for schemas use diagram-data.
 ---
 
 # diagram-architecture
@@ -11,8 +11,11 @@ template: a model draws the architecture it expects (a load balancer, a
 cache, an auth service) instead of the one that exists. Every box here
 comes from evidence in the repository, and the checks prove it.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is the absolute path obtained by resolving
+`../diagram-review/scripts` relative to this installed skill directory.
+Shared rules live in `../diagram-review/references/`. Read
+[the runtime guide](../diagram-review/references/runtime.md) before running
+commands; never resolve these paths relative to the working repository.
 
 ## Workflow
 
@@ -128,7 +131,7 @@ serves (`persisting.md`). Run `lore check`.
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `../diagram-review/references/`:
 
 - `levels.md`: caps and explanation patterns per reader.
 - `mermaid-profile.md`: syntax rules and traps.

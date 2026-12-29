@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagram Architecture"
+  short_description: "Diagram systems from repository evidence"
+  default_prompt: "Use $diagram-architecture to help with this diagram task."

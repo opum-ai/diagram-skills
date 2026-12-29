@@ -1,6 +1,6 @@
 ---
 name: diagram-review
-description: Validate and critique Mermaid diagrams in Markdown docs, ADRs, READMEs, PR descriptions or a reply. Checks that each diagram parses under the Mermaid version GitHub renders, follows the accessible profile (accTitle/accDescr, quoted labels, legend, colour never the only signal), stays within the reader's node cap, and is true - every node traced to a real file, Quest record or lore doc, with prose that says what the picture shows. Use this skill whenever someone asks to check, review, lint, validate, fix or audit a diagram, when a Mermaid diagram fails to render on GitHub, when a docs PR adds or changes diagrams, or before publishing any diagram another diagram-* skill drew, even if they only say "does this look right". Also owns the shared engine and references the other diagram skills use. To draw a new diagram, use diagram-architecture, diagram-process, diagram-decision, diagram-plan or diagram-data instead.
+description: Review, validate and fix Mermaid diagrams in Markdown or standalone Mermaid files. Check syntax with the bundled pinned parser, accessibility, readability, source references and agreement with the explanation. Use for broken rendering or diagram reviews, and validate output from the other diagram skills. Owns the shared engine and reference guidance.
 ---
 
 # diagram-review
@@ -18,16 +18,20 @@ this one judges, and it owns the engine they all call.
 | diagram-plan | Quest dependency and milestone views |
 | diagram-data | ER and schema diagrams |
 
-`<engine>` below is `${CLAUDE_SKILL_DIR}/scripts`. Sibling skills reach it at
-`${CLAUDE_SKILL_DIR}/../diagram-review/scripts`.
+`<engine>` is the absolute path to this skill's `scripts/` directory.
+Sibling skills resolve `../diagram-review/scripts` relative to their own
+installed skill directory, not the current repository.
+
+Read [the runtime guide](references/runtime.md) before running commands.
 
 ## Workflow
 
 ### 1. Find the diagrams
 
 Take the files the user names. With none named, take the Markdown files
-changed on the branch (`git diff --name-only origin/dev...HEAD -- '*.md'`), or
-ask. A diagram pasted into chat goes into a scratch `.md` file with the prose
+changed in the working tree or branch. Discover the actual base branch
+before using a three-dot diff; do not assume `origin/dev` exists. If there
+are no candidates, ask for the file. A diagram pasted into chat goes into a scratch `.md` file with the prose
 around it.
 
 ### 2. Run the three checks
@@ -80,13 +84,6 @@ Change only what the findings name, then re-run all three checks and show
 that they pass. A diagram that cannot be traced to a source gets its
 invented nodes removed, or named in the prose as assumptions. It does not
 get an `ext:` ref to make the check pass.
-
-## In CI
-
-`.github/workflows/ci.yml` runs the parse check over `docs/` and `skills/`,
-self-tests the gate (`tests/mermaid_selftest.sh` proves broken diagrams fail
-and fixed ones pass), lints, and runs `lore check`. `lore check` never looks
-inside a Mermaid fence, so this gate is the only one on diagram syntax.
 
 ## Exporting images (opt-in)
 

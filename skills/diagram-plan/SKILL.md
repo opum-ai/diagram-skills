@@ -1,6 +1,6 @@
 ---
 name: diagram-plan
-description: Explain and diagram where the work stands - which tasks block which, what is ready to start, what each milestone contains, and the critical path - generated directly from the Quest tracker (`quest task list --json`, `quest milestone list --json`) so every task and dependency arrow is real, never remembered. Pairs the diagram with a plain-English status explanation at the reader's level. Use this skill whenever someone asks what's blocking what, what can start next, for a dependency graph, roadmap, milestone or status picture of the backlog, epic or project, "where are we", "what's left", or wants to show a stakeholder the plan - in any repository with a .quest workspace, even if they never mention Quest. Draws a Gantt only when real dates exist. For the decisions behind the plan use diagram-decision; for system structure use diagram-architecture.
+description: Generate Mermaid task dependency and milestone diagrams from a Quest workspace or saved Quest JSON. Use for blockers, ready work and project status when Quest records are available. Derive every dependency from records and include a status explanation; draw schedules only from real dates. Other trackers require a separate adapter and manual verification.
 ---
 
 # diagram-plan
@@ -11,8 +11,11 @@ already done drawn as open. So this skill does not hand-draw plans. It
 generates them from Quest's own records, and the truth check re-derives
 every edge.
 
-`<engine>` is `${CLAUDE_SKILL_DIR}/../diagram-review/scripts`; shared rules
-live in `${CLAUDE_SKILL_DIR}/../diagram-review/references/`.
+`<engine>` is the absolute path obtained by resolving
+`../diagram-review/scripts` relative to this installed skill directory.
+Shared rules live in `../diagram-review/references/`. Read
+[the runtime guide](../diagram-review/references/runtime.md) before running
+commands; never resolve these paths relative to the working repository.
 
 ## Workflow
 
@@ -35,11 +38,18 @@ filters:
 
 Use `quest task list --ready --json` to name what can start now.
 
+Use a temporary output path appropriate to the host shell, rather than
+overwriting a repository file named `plan.md`. Saved Quest task JSON can be
+passed with `--input <tasks.json>`; validate with
+`diagram_truth.py --quest-snapshot <tasks.json>`. Without Quest records,
+state that automatic dependency verification is unavailable. Do not install
+Quest or create a tracker merely to draw a plan.
+
 ### 2. Generate
 
 ```bash
 python3 <engine>/quest_graph.py deps --open --level intermediate \
-  --title "Open work on the diagram suite" --markdown > /tmp/plan.md
+  --title "Open work on the diagram suite" --markdown > plan.md
 ```
 
 The output is a profile-clean Mermaid fence with:
@@ -84,14 +94,14 @@ a snapshot in a Story or Epic, date it ("as of 2026-10-05") and keep the
 
 ## What not to do
 
-- Do not draw dependencies Quest does not record, even obvious ones; add
-  them to Quest first.
+- Do not draw dependencies Quest does not record, even obvious ones; propose
+  a tracker correction for the user to authorize separately.
 - Do not draw a Gantt from guessed dates; use the dependency view.
 - Do not show done work when the question is what is left.
 
 ## Reference files
 
-From `${CLAUDE_SKILL_DIR}/../diagram-review/references/`:
+From `../diagram-review/references/`:
 
 - `levels.md`: caps and explanation patterns per reader.
 - `truth.md`: how `%% edges: quest-dependencies` is checked.

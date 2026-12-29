@@ -50,7 +50,7 @@ ERROR_RENDER = re.compile(r"Syntax error in text|aria-roledescription=\"error\"|
 
 def parse_pin() -> str:
     """The Mermaid version the parse check uses; the renderer is pinned to match."""
-    return json.loads((HERE / "package.json").read_text())["dependencies"]["mermaid"]
+    return json.loads((HERE / "package.json").read_text(encoding="utf-8-sig"))["dependencies"]["mermaid"]
 
 
 def cache_dir() -> Path:
@@ -100,11 +100,11 @@ def cmd_install(yes: bool) -> int:
         ["npx", "--no-install", "puppeteer", "browsers", "install", "chrome-headless-shell"],
     ]
     for step in steps:
-        r = subprocess.run(step, cwd=cache, env=env_for(cache))
+        r = subprocess.run([shutil.which(step[0]) or step[0], *step[1:]], cwd=cache, env=env_for(cache))
         if r.returncode != 0:
             print(f"install step failed: {' '.join(step)}", file=sys.stderr)
             return 2
-    got = json.loads((cache / "node_modules" / "mermaid" / "package.json").read_text())["version"]
+    got = json.loads((cache / "node_modules" / "mermaid" / "package.json").read_text(encoding="utf-8-sig"))["version"]
     if got != pin:
         print(f"renderer resolved Mermaid {got}, not the parse pin {pin}; refusing to use it", file=sys.stderr)
         return 2
@@ -142,8 +142,7 @@ def is_error_render(svg_text: str) -> bool:
 
 
 def render(cache: Path, src: Path, out: Path) -> tuple[bool, str]:
-    mmdc = cache / "node_modules" / ".bin" / "mmdc"
-    r = subprocess.run([str(mmdc), "-q", "-i", str(src), "-o", str(out), "-b", "white"],
+    r = subprocess.run([shutil.which("node") or "node", str(cache / "node_modules" / "@mermaid-js" / "mermaid-cli" / "src" / "cli.js"), "-q", "-i", str(src), "-o", str(out), "-b", "white"],
                        capture_output=True, text=True, env=env_for(cache))
     if r.returncode != 0 or not out.exists():
         lines = (r.stderr or r.stdout).strip().splitlines()
@@ -172,7 +171,7 @@ def cmd_export(paths: list[str], fmt: str, out_dir: str) -> int:
                 stem = f"{file.stem}-{line}"
                 with tempfile.TemporaryDirectory() as tmp:
                     mmd = Path(tmp) / f"{stem}.mmd"
-                    mmd.write_text(d.src)
+                    mmd.write_text(d.src, encoding="utf-8")
                     r = subprocess.run(["node", str(checker), str(mmd)], capture_output=True, text=True)
                     if r.returncode == 2:
                         print(f"ENV     {d.where}: parse check could not run ({r.stdout.strip().splitlines()[-1:]})")
@@ -183,7 +182,7 @@ def cmd_export(paths: list[str], fmt: str, out_dir: str) -> int:
                         continue
                     svg = out / f"{stem}.svg"
                     ok, why = render(cache, mmd, svg)
-                    if ok and is_error_render(svg.read_text(errors="replace")):
+                    if ok and is_error_render(svg.read_text(encoding="utf-8", errors="replace")):
                         ok, why = False, "mmdc wrote an error render"
                     if not ok:
                         svg.unlink(missing_ok=True)

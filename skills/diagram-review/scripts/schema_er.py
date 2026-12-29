@@ -87,7 +87,7 @@ def split_top_semicolons(sql: str) -> list[str]:
 def parse(files: list[Path], root: Path) -> dict[str, Table]:
     tables: dict[str, Table] = {}
     for f in files:
-        rel = f.resolve().relative_to(root) if root in f.resolve().parents else f
+        rel = (f.resolve().relative_to(root) if root in f.resolve().parents else f).as_posix()
         for st in statements(f.read_text(encoding="utf-8", errors="replace")):
             m = re.match(rf"create\s+table\s+(?:if\s+not\s+exists\s+)?{IDENT}\s*\((.*)\)\s*[^()]*$", st, re.I | re.S)
             if m:
