@@ -175,7 +175,7 @@ def cmd_export(paths: list[str], fmt: str, out_dir: str) -> int:
                     mmd.write_text(d.src)
                     r = subprocess.run(["node", str(checker), str(mmd)], capture_output=True, text=True)
                     if r.returncode == 2:
-                        print(f"ENV     {d.where}: parse check could not run ({r.stdout.strip().splitlines()[-1:]})")
+                        print(f"ENV     {d.where}: parse check could not run ({(r.stdout.strip() or r.stderr.strip()).splitlines()[-1:]})")
                         return 2
                     if r.returncode != 0:
                         print(f"REFUSED {d.where}: does not parse; nothing rendered")
