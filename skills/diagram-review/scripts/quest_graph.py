@@ -63,7 +63,10 @@ def run_tracker(args: list[str]) -> list[dict]:
         print(e, file=sys.stderr)
         raise SystemExit(2)
     if r.returncode != 0:
-        print(r.stdout or r.stderr, file=sys.stderr)
+        said = r.stdout or r.stderr
+        print(said, file=sys.stderr)
+        if re.search(r"\b(init|migrate)\b", said):
+            print("Starting or moving a project is the person's decision: ask first.", file=sys.stderr)
         raise SystemExit(2)
     return json.loads(r.stdout)["data"]
 

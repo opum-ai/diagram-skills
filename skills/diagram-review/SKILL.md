@@ -138,4 +138,5 @@ complete.
 - `references/levels.md`: beginner, intermediate and advanced caps and explanations.
 - `references/truth.md`: reading the source, `%% ref` kinds, the prose-agreement checklist.
 - `references/persisting.md`: where diagrams live in the docs bundle and how they link to tasks.
+- `references/commands.md`: which tracker and docs command the project's folder calls for.
 - `scripts/`: `mermaid-check.mjs`, `diagram_lint.py`, `diagram_truth.py`, the generators `quest_graph.py`, `schema_er.py`, `repo_inventory.py`, and the opt-in `diagram_export.py`.

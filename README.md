@@ -99,8 +99,8 @@ release tag:
 ```
 
 v0.2.0 and later include the [diagram pane](#the-diagram-pane), in Claude Code; if
-your installed copy has no pane, run `/plugin update diagram-skills@opum`. To work
-from a checkout instead, or to try unreleased changes:
+your installed copy has no pane, run `claude plugin update diagram-skills@opum`, then
+restart Claude Code. To work from a checkout instead, or to try unreleased changes:
 
 ```bash
 git clone https://github.com/opum-ai/diagram-skills
@@ -109,7 +109,7 @@ claude --plugin-dir ./diagram-skills
 ```
 
 The engine needs Node 20+ and Python 3.9+. Plan diagrams need the
-Opum Tasks CLI (`opum-tasks`, before 1.0 [`quest`](https://github.com/opum-ai/quest-cli)); persisting to docs uses
+Opum Tasks CLI (`opum-tasks`, before 1.0 [`quest`](https://github.com/opum-ai/quest-cli)); persisting to docs uses the
 Opum Context CLI (`opum-context`, before 1.0 [`lore`](https://github.com/opum-ai/lore-cli)).
 
 ## Usage

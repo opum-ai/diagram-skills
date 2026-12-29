@@ -37,3 +37,11 @@ def test_what_to_do_when_nothing_can_be_read(tmp_path, monkeypatch, folders, ins
     monkeypatch.setattr(shutil, "which", lambda name: f"/bin/{name}" if name in installed else None)
     with pytest.raises(tracker.NoTracker, match=message):
         tracker.command(tmp_path)
+
+
+def test_the_search_stops_at_the_repository_top(tmp_path, monkeypatch):
+    (tmp_path / ".quest").mkdir()  # a tracker above the repository belongs to another project
+    (tmp_path / "repo" / ".git").mkdir(parents=True)
+    monkeypatch.setattr(shutil, "which", lambda name: f"/bin/{name}")
+    with pytest.raises(tracker.NoTracker):
+        tracker.command(tmp_path / "repo")
